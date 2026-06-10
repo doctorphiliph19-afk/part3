@@ -1,0 +1,29 @@
+### Get all persons
+GET http://localhost:3001/api/persons
+
+### Get single person (replace :id with a real one)
+GET http://localhost:3001/api/persons/:id
+
+### Info route
+GET http://localhost:3001/info
+
+### Add a new person
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Ada Lovelace",
+  "number": "39-44-5323523"
+}
+
+### Update existing person
+PUT http://localhost:3001/api/persons/:id
+Content-Type: application/json
+
+{
+  "name": "Ada Lovelace",
+  "number": "39-44-9999999"
+}
+
+### Delete a person
+DELETE http://localhost:3001/api/persons/:id

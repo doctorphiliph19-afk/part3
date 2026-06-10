@@ -1,0 +1,17 @@
+### Frontend (served from dist/)
+GET http://localhost:3001/
+
+### Get all persons
+GET http://localhost:3001/api/persons
+
+### Info
+GET http://localhost:3001/info
+
+### Add person
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Ada Lovelace",
+  "number": "39-44-5323523"
+}

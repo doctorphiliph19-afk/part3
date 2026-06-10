@@ -1,0 +1,23 @@
+### Get all
+GET http://localhost:3001/api/persons
+
+### Info
+GET http://localhost:3001/info
+
+### Add valid person
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Ada Lovelace",
+  "number": "39-44-5323523"
+}
+
+### Add person with too short name (should fail with ValidationError)
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Al",
+  "number": "12-3456789"
+}

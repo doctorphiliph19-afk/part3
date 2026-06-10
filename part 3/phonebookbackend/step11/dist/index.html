@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fullstack</title>
+    <script type="module" crossorigin src="/assets/index-ysXSh7wk.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DykytF2W.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      ;(() => {
+        let allPersons = []
+
+        const findPersonForRow = (rowText, persons) =>
+          persons.find((p) => `${p.name} ${p.number}` === rowText)
+
+        const createFilterInput = () => {
+          const h2 = document.querySelector('h2:nth-of-type(2)')
+          if (!h2 || document.getElementById('filter-input-wrapper')) {
+            return
+          }
+
+          const wrapper = document.createElement('div')
+          wrapper.id = 'filter-input-wrapper'
+          wrapper.style.marginBottom = '12px'
+
+          const label = document.createElement('label')
+          label.textContent = 'Filter: '
+          label.style.marginRight = '8px'
+
+          const input = document.createElement('input')
+          input.id = 'filter-search'
+          input.type = 'text'
+          input.placeholder = 'Search by name...'
+          input.style.padding = '6px'
+          input.style.fontSize = '14px'
+
+          input.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase()
+            const rows = document.querySelectorAll('ul li')
+            rows.forEach((row) => {
+              const rowText = row.textContent.toLowerCase()
+              const matches = rowText.includes(query)
+              row.style.display = matches ? '' : 'none'
+            })
+          })
+
+          wrapper.appendChild(label)
+          wrapper.appendChild(input)
+          h2.parentNode.insertBefore(wrapper, h2.nextSibling)
+        }
+
+        const addDeleteButtons = async () => {
+          const rows = document.querySelectorAll('ul li')
+          if (rows.length === 0) {
+            return
+          }
+
+          if (allPersons.length === 0) {
+            try {
+              const response = await fetch('/api/persons')
+              if (response.ok) {
+                allPersons = await response.json()
+              }
+            } catch {
+              return
+            }
+          }
+
+          rows.forEach((row) => {
+            if (row.querySelector('.delete-person-btn')) {
+              return
+            }
+
+            const rowText = row.textContent.trim()
+            const person = findPersonForRow(rowText, allPersons)
+            if (!person) {
+              return
+            }
+
+            const button = document.createElement('button')
+            button.type = 'button'
+            button.className = 'delete-person-btn'
+            button.textContent = 'delete'
+            button.style.marginLeft = '8px'
+
+            button.addEventListener('click', async () => {
+              const confirmed = window.confirm(`Delete ${person.name}?`)
+              if (!confirmed) {
+                return
+              }
+
+              const deleteResponse = await fetch(`/api/persons/${person.id}`, {
+                method: 'DELETE'
+              })
+
+              if (deleteResponse.ok) {
+                row.remove()
+                allPersons = allPersons.filter((p) => p.id !== person.id)
+              }
+            })
+
+            row.appendChild(button)
+          })
+
+          createFilterInput()
+        }
+
+        const observer = new MutationObserver(() => {
+          addDeleteButtons()
+        })
+
+        observer.observe(document.body, { childList: true, subtree: true })
+        window.addEventListener('load', () => {
+          addDeleteButtons()
+        })
+      })()
+    </script>
+  </body>
+</html>

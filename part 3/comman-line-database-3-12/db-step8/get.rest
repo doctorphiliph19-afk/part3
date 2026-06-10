@@ -1,0 +1,47 @@
+### Get all
+GET http://localhost:3001/api/persons
+
+### Valid POST (09-1234556)
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Arto Hellas",
+  "number": "09-1234556"
+}
+
+### Valid POST (040-22334455)
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Martti Tienari",
+  "number": "040-22334455"
+}
+
+### Invalid: too short (1234556)
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "number": "1234556"
+}
+
+### Invalid: first part only 1 digit (1-22334455)
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "number": "1-22334455"
+}
+
+### Invalid: more than one hyphen (10-22-334455)
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "number": "10-22-334455"
+}
